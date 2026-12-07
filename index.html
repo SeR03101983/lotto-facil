@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lotto Facile Pro - Analisi Statistica & Giocate (15 Numeri)</title>
+  <title>Lotto Facile - Analisi Statistica & Giocate</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Modal di Conferma -->
+  <!-- Modal di Conferma / Dettagli -->
   <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
       <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Conferma azione</h3>
@@ -88,7 +88,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-extrabold tracking-tight leading-tight">Lotto Facile Pro</h1>
-          <p class="text-xs text-purple-200">15 Numeri Estratti • Vincita 11–15 Punti</p>
+          <p class="text-xs text-purple-200">Analisi Statistica & Registro Giocate</p>
         </div>
       </div>
 
@@ -141,7 +141,7 @@
         </div>
         <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-2">Servono almeno 5 estrazioni</h2>
         <p class="text-slate-600 text-sm md:text-base mb-5">
-          Per calcolare statisticamente i 15 numeri più frequenti e affidabili, inserisci prima le <strong>ultime 5 estrazioni</strong> (da <strong>15 numeri</strong> ciascuna) nella sezione Estrazioni.
+          Per calcolare statisticamente i 15 numeri più frequenti e affidabili, inserisci prima le <strong>ultime 5 estrazioni</strong> (da 20 numeri ciascuna) nella sezione Estrazioni.
         </p>
 
         <!-- Barra avanzamento -->
@@ -175,7 +175,7 @@
               <span>🎯</span> Intervallo di Analisi Statistica
             </h2>
             <p class="text-xs md:text-sm text-slate-500 mt-0.5">
-              Stai analizzando <strong id="active-sample-label" class="text-purple-700">tutte le estrazioni</strong> nel database (<span id="active-sample-count">0</span> estrazioni da 15 numeri).
+              Stai analizzando <strong id="active-sample-label" class="text-purple-700">tutte le estrazioni</strong> nel database (<span id="active-sample-count">0</span> estrazioni).
             </p>
           </div>
 
@@ -204,7 +204,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-purple-950 mb-2">
-                  ⭐ PREVISIONE PROSSIMA GIOCATA (15 NUMERI)
+                  ⭐ PREVISIONE PROSSIMA GIOCATA
                 </span>
                 <h3 class="text-xl md:text-2xl font-extrabold tracking-tight">I 15 Numeri Più Frequenti</h3>
                 <p class="text-xs md:text-sm text-purple-200 mt-1">
@@ -217,12 +217,12 @@
                   <span>📋</span> Copia Numeri
                 </button>
                 <button onclick="usePredictionInPlays()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs md:text-sm flex items-center gap-2 shadow-lg transition">
-                  <span>🎟️</span> Gioca Questi 15 Numeri
+                  <span>🎟️</span> Registra Giocata con Questi 15
                 </button>
               </div>
             </div>
 
-            <!-- Griglia delle 15 palline consigliate -->
+            <!-- Griglia delle 15 palline consigliate (ordinate in ordine crescente per facilitare la compilazione della schedina) -->
             <div id="prediction-balls-grid" class="grid grid-cols-5 sm:grid-cols-5 md:grid-cols-15 gap-2.5 md:gap-3 mb-6">
               <!-- Popolato via JS -->
             </div>
@@ -230,7 +230,7 @@
             <!-- Riepilogo Numerico Testuale -->
             <div class="bg-black/25 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-white/10">
               <div class="text-xs text-purple-200">
-                <span class="font-semibold text-white">Schedina ordinata (15 numeri):</span>
+                <span class="font-semibold text-white">Sequenza ordinata:</span>
                 <span id="prediction-text-list" class="font-mono font-bold text-amber-300 ml-1 tracking-wide">--</span>
               </div>
               <button onclick="switchTab('draws')" class="text-xs font-bold text-emerald-300 hover:text-emerald-200 underline text-left sm:text-right">
@@ -240,12 +240,12 @@
           </div>
         </div>
 
-        <!-- Classifica Completa Frequenze -->
+        <!-- Classifica Completa Frequenze (Tutti i numeri) -->
         <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200/80">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Classifica Frequenze Completa</h3>
-              <p class="text-xs md:text-sm text-slate-500">Ordinati dal numero più uscito al meno frequente. I primi 15 compongono la previsione di giocata.</p>
+              <p class="text-xs md:text-sm text-slate-500">Ordinati dal numero più caldo (più uscito) al meno frequente. I primi 15 sono inclusi nella giocata.</p>
             </div>
             <div class="flex items-center gap-3 text-xs font-semibold">
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-600 inline-block"></span> Top 15 (In Giocata)</span>
@@ -270,10 +270,10 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-lg md:text-xl font-extrabold text-slate-900">Registra Nuova Estrazione</h2>
-              <p class="text-xs md:text-sm text-slate-500">Seleziona esattamente <strong>15 numeri estratti</strong> per aggiornare subito le statistiche.</p>
+              <p class="text-xs md:text-sm text-slate-500">Seleziona esattamente <strong>20 numeri estratti</strong> per aggiornare subito le statistiche.</p>
             </div>
             <span id="draw-selected-counter" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-100 text-purple-800">
-              0 / 15
+              0 / 20
             </span>
           </div>
 
@@ -292,9 +292,9 @@
           <!-- Griglia Interattiva Numeri -->
           <div class="mb-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-slate-600">Tocca i 15 numeri usciti:</span>
+              <span class="text-xs font-bold text-slate-600">Tocca i 20 numeri usciti:</span>
               <div class="flex gap-2">
-                <button type="button" onclick="autoFillRandomDraw()" class="text-xs font-semibold text-purple-700 hover:underline">Casuale (15)</button>
+                <button type="button" onclick="autoFillRandomDraw()" class="text-xs font-semibold text-purple-700 hover:underline">Casuale (20)</button>
                 <span class="text-slate-300">|</span>
                 <button type="button" onclick="clearDrawSelection()" class="text-xs font-semibold text-rose-600 hover:underline">Azzera</button>
               </div>
@@ -306,9 +306,9 @@
 
           <!-- Inserimento Rapido da Testo -->
           <div class="mb-5">
-            <label class="block text-xs font-bold text-slate-600 mb-1">Oppure incolla 15 numeri separati da spazio, virgola o trattino:</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Oppure incolla 20 numeri separati da spazio o virgola:</label>
             <div class="flex gap-2">
-              <input type="text" id="draw-quick-paste" placeholder="Es. 1, 2, 4, 5, 7, 8, 9, 11, 13, 14, 16, 18, 20, 22, 25" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-600" />
+              <input type="text" id="draw-quick-paste" placeholder="Es. 1, 2, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-600" />
               <button type="button" onclick="parseQuickDrawInput()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
                 Applica
               </button>
@@ -316,7 +316,7 @@
           </div>
 
           <button type="button" onclick="saveNewDraw()" id="btn-save-draw" class="w-full py-3.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
-            <span>💾</span> Salva Estrazione (15 Numeri) e Ricalcola
+            <span>💾</span> Salva Estrazione e Ricalcola Previsione
           </button>
         </div>
 
@@ -325,7 +325,7 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">Archivio Estrazioni</h2>
-              <p class="text-xs text-slate-500">15 numeri estratti per concorso</p>
+              <p class="text-xs text-slate-500">Dalla più recente alla meno recente</p>
             </div>
             <button onclick="confirmClearAllDraws()" id="btn-clear-draws" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition hidden">
               Svuota Tutto
@@ -349,7 +349,7 @@
           <div id="stat-plays-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs">
-          <div class="text-xs font-semibold text-emerald-700">Giocate Vincenti (11–15)</div>
+          <div class="text-xs font-semibold text-emerald-700">Giocate Vincenti (11-15)</div>
           <div id="stat-plays-wins" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -362,15 +362,33 @@
         </div>
       </div>
 
+      <!-- Media Numeri Indovinati per Intervallo di Analisi Statistica -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base md:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📈</span> Media Numeri Indovinati per Intervallo Statistico
+            </h3>
+            <p class="text-xs text-slate-500">Confronto medio delle schedine registrate in base all'intervallo di estrazioni analizzato.</p>
+          </div>
+          <span class="text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+            Rendimento per Intervallo
+          </span>
+        </div>
+        <div id="interval-averages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Popolato via JS -->
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Form Registra Nuova Giocata -->
         <div class="lg:col-span-6 bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200/80 space-y-5">
           <div>
             <h2 class="text-lg md:text-xl font-extrabold text-slate-900">Registra la Tua Giocata</h2>
-            <p class="text-xs md:text-sm text-slate-500">Inserisci i numeri che hai giocato (minimo 15) e confrontali con i <strong>15 numeri usciti</strong> nell'estrazione.</p>
+            <p class="text-xs md:text-sm text-slate-500">Inserisci i numeri che hai giocato (minimo 15) e confrontali con i 20 numeri usciti nell'estrazione.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Data Giocata</label>
               <input type="date" id="play-date-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
@@ -378,6 +396,17 @@
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Riferimento Concorso</label>
               <input type="text" id="play-note-input" placeholder="Es. Schedina Previsione #1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Intervallo Statistico</label>
+              <select id="play-interval-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="all">Tutte le estrazioni</option>
+                <option value="5">Ultime 5 estrazioni</option>
+                <option value="10">Ultime 10 estrazioni</option>
+                <option value="15">Ultime 15 estrazioni</option>
+                <option value="20">Ultime 20 estrazioni</option>
+                <option value="manual">Manuale / Non specificato</option>
+              </select>
             </div>
           </div>
 
@@ -387,7 +416,7 @@
               <span class="text-xs font-extrabold text-purple-950">1. I Numeri Giocati (min. 15):</span>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="fillPlayWithCurrentPrediction()" class="px-2.5 py-1 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition">
-                  ⭐ Usa i 15 della Previsione
+                  ⭐ Usa Previsione (15)
                 </button>
                 <button type="button" onclick="clearPlayPlayedSelection()" class="text-xs font-semibold text-rose-600 hover:underline">Azzera</button>
                 <span id="play-played-counter" class="px-2 py-0.5 rounded-md bg-purple-200 text-purple-900 text-xs font-extrabold">0</span>
@@ -398,13 +427,13 @@
             </div>
           </div>
 
-          <!-- Step B: I 15 Numeri Effettivamente Estratti -->
+          <!-- Step B: I 20 Numeri Effettivamente Estratti -->
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-extrabold text-slate-900">2. I 15 Numeri Usciti nell'Estrazione:</span>
+              <span class="text-xs font-extrabold text-slate-900">2. I 20 Numeri Usciti nell'Estrazione:</span>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="clearPlayDrawnSelection()" class="text-xs font-semibold text-rose-600 hover:underline">Azzera</button>
-                <span id="play-drawn-counter" class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-xs font-extrabold">0 / 15</span>
+                <span id="play-drawn-counter" class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-xs font-extrabold">0 / 20</span>
               </div>
             </div>
 
@@ -424,9 +453,12 @@
           <div id="play-live-preview" class="p-3.5 rounded-2xl bg-slate-900 text-white flex items-center justify-between">
             <div>
               <div class="text-xs text-slate-400">Esito Calcolato in Diretta</div>
-              <div id="play-live-status" class="text-sm font-bold text-slate-200">Seleziona almeno 15 giocati e 15 estratti</div>
+              <div id="play-live-status" class="text-sm font-bold text-slate-200">Seleziona almeno 15 giocati e 20 estratti</div>
             </div>
-            <div id="play-live-score" class="text-2xl font-extrabold text-amber-400">--</div>
+            <div class="text-right">
+              <div id="play-live-score" class="text-2xl font-extrabold text-amber-400">--</div>
+              <div id="play-live-percent" class="text-[11px] font-bold text-slate-300"></div>
+            </div>
           </div>
 
           <button type="button" onclick="saveNewPlay()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
@@ -439,7 +471,7 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">Storico Le Mie Giocate</h2>
-              <p class="text-xs text-slate-500">I numeri verdi sono quelli indovinati (vittoria da 11 a 15 punti)</p>
+              <p class="text-xs text-slate-500">I numeri verdi sono quelli indovinati (vittoria da 11 a 15+)</p>
             </div>
             <button onclick="confirmClearAllPlays()" id="btn-clear-plays" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition hidden">
               Elimina Storico
@@ -473,18 +505,15 @@
 
   <script>
     /**
-     * COSTANTI E STATO APPLICATIVO (15 NUMERI ESTRATTI)
+     * STATO APPLICATIVO E PERSISTENZA LOCALSTORAGE
      */
-    const DRAW_SIZE = 15; // Ogni estrazione contiene 15 numeri
-    const MIN_PLAY_SIZE = 15; // Minimo 15 numeri giocati
-    const WIN_THRESHOLD = 11; // Si vince da 11 a 15 punti
-    const STORAGE_KEY = 'lotto_facile_pro_15_v1';
+    const STORAGE_KEY = 'lotto_facile_pro_v1';
 
     let appState = {
-      maxNumber: 25, // Tabellone da 1 a 25 di default (opzionale 1-20)
+      maxNumber: 25, // Default 25 (consente estrazione di 20 numeri diversi). Commutabile a 20.
       analysisFilter: 'all', // 'all', 5, 10, 15, 20
-      draws: [], // Array di { id, date, note, numbers: [15 numeri ordinati] }
-      plays: []  // Array di { id, date, note, played: [min 15], drawn: [15], hits: [indovinati] }
+      draws: [], // Array di { id, date, note, numbers: [20 numeri ordinati] }
+      plays: []  // Array di { id, date, note, intervalType, intervalLabel, played: [min 15], drawn: [20], hits: [indovinati], hitPercentage: number }
     };
 
     // Selezioni temporanee nei form
@@ -492,13 +521,39 @@
     let selectedPlayPlayed = new Set();
     let selectedPlayDrawn = new Set();
     let currentPredictionNumbers = [];
+    let playIntervalManuallyChanged = false;
 
     // Inizializzazione al caricamento
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       setDefaultDates();
+      syncPlayIntervalSelectWithAnalysis(true);
+      const playIntervalEl = document.getElementById('play-interval-select');
+      if (playIntervalEl) {
+        playIntervalEl.addEventListener('change', () => {
+          playIntervalManuallyChanged = true;
+        });
+      }
       renderAll();
     });
+
+    function getIntervalLabel(intervalVal, drawsCount = appState.draws.length) {
+      if (intervalVal === 'all') {
+        return drawsCount > 0 ? `Tutte le estrazioni (${drawsCount})` : 'Tutte le estrazioni';
+      }
+      if (intervalVal === 'manual') {
+        return 'Manuale / Non specificato';
+      }
+      return `Ultime ${Number(intervalVal)} estrazioni`;
+    }
+
+    function syncPlayIntervalSelectWithAnalysis(force = false) {
+      const sel = document.getElementById('play-interval-select');
+      if (!sel) return;
+      if (force || !playIntervalManuallyChanged) {
+        sel.value = String(appState.analysisFilter);
+      }
+    }
 
     function setDefaultDates() {
       const today = new Date().toISOString().split('T')[0];
@@ -517,7 +572,19 @@
             maxNumber: parsed.maxNumber || 25,
             analysisFilter: parsed.analysisFilter || 'all',
             draws: Array.isArray(parsed.draws) ? parsed.draws : [],
-            plays: Array.isArray(parsed.plays) ? parsed.plays : []
+            plays: Array.isArray(parsed.plays) ? parsed.plays.map(p => {
+              const played = Array.isArray(p.played) ? p.played : [];
+              const hits = Array.isArray(p.hits) ? p.hits : [];
+              const pct = played.length > 0 ? Number(((hits.length / played.length) * 100).toFixed(1)) : 0;
+              const intervalType = p.intervalType || 'all';
+              const intervalLabel = p.intervalLabel || getIntervalLabel(intervalType, Array.isArray(parsed.draws) ? parsed.draws.length : 0);
+              return {
+                ...p,
+                intervalType,
+                intervalLabel,
+                hitPercentage: typeof p.hitPercentage === 'number' ? p.hitPercentage : pct
+              };
+            }) : []
           };
         }
       } catch (e) {
@@ -604,6 +671,7 @@
 
     function setMaxNumber(max) {
       appState.maxNumber = max;
+      // Rimuovi eventuali selezioni fuori range
       selectedDrawNumbers = new Set([...selectedDrawNumbers].filter(n => n <= max));
       selectedPlayPlayed = new Set([...selectedPlayPlayed].filter(n => n <= max));
       selectedPlayDrawn = new Set([...selectedPlayDrawn].filter(n => n <= max));
@@ -613,6 +681,7 @@
     }
 
     function renderAll() {
+      // Aggiorna bottoni range 1-25 / 1-20
       const btn25 = document.getElementById('btn-range-25');
       const btn20 = document.getElementById('btn-range-20');
       if (appState.maxNumber === 25) {
@@ -623,6 +692,7 @@
         btn25.className = 'px-2.5 py-1 rounded-lg font-bold transition text-purple-200 hover:text-white';
       }
 
+      // Badge contatori
       document.getElementById('badge-draws-desk').textContent = appState.draws.length;
       document.getElementById('badge-draws-mob').textContent = appState.draws.length;
       document.getElementById('badge-plays-desk').textContent = appState.plays.length;
@@ -638,6 +708,8 @@
      */
     function setAnalysisFilter(filterVal) {
       appState.analysisFilter = filterVal;
+      playIntervalManuallyChanged = false;
+      syncPlayIntervalSelectWithAnalysis(true);
       saveState();
       renderAnalysis();
     }
@@ -674,9 +746,10 @@
         });
       });
 
-      // Ordina per frequenza decrescente (in caso di parità, priorità al numero uscito più di recente)
+      // Crea array ordinato per frequenza decrescente (in caso di parità, priorità al numero uscito più di recente)
       const ranking = [];
       for (let num = 1; num <= appState.maxNumber; num++) {
+        // Trova quanto recentemente è uscito (indice nella lista ordinata: più basso = più recente)
         const lastSeenIdx = subset.findIndex(d => d.numbers.includes(num));
         ranking.push({
           number: num,
@@ -723,11 +796,13 @@
       const stats = calculateFrequencies();
       if (!stats) return;
 
+      // Aggiorna testi e filtri
       document.getElementById('active-sample-label').textContent = stats.label;
       document.getElementById('active-sample-count').textContent = stats.sampleSize;
       document.getElementById('filter-all-count').textContent = stats.totalDraws;
       document.getElementById('pred-sample-desc').textContent = `${stats.sampleSize} estrazioni (${stats.label})`;
 
+      // Evidenzia bottone filtro attivo
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const f = btn.getAttribute('data-filter');
         const isActive = String(appState.analysisFilter) === String(f);
@@ -804,12 +879,14 @@
     function usePredictionInPlays() {
       if (!currentPredictionNumbers.length) return;
       selectedPlayPlayed = new Set(currentPredictionNumbers);
+      playIntervalManuallyChanged = false;
+      syncPlayIntervalSelectWithAnalysis(true);
       switchTab('plays');
       showToast('I 15 numeri della previsione sono stati caricati nella schedina!', 'success');
     }
 
     /**
-     * GESTIONE ESTRAZIONI (15 NUMERI PER ESTRAZIONE)
+     * GESTIONE ESTRAZIONI (INSERIMENTO & DATABASE)
      */
     function renderDrawsTab() {
       renderDrawPickerGrid();
@@ -834,8 +911,8 @@
       }
 
       const counter = document.getElementById('draw-selected-counter');
-      counter.textContent = `${selectedDrawNumbers.size} / ${DRAW_SIZE}`;
-      if (selectedDrawNumbers.size === DRAW_SIZE) {
+      counter.textContent = `${selectedDrawNumbers.size} / 20`;
+      if (selectedDrawNumbers.size === 20) {
         counter.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800';
       } else {
         counter.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-100 text-purple-800';
@@ -846,8 +923,8 @@
       if (selectedDrawNumbers.has(num)) {
         selectedDrawNumbers.delete(num);
       } else {
-        if (selectedDrawNumbers.size >= DRAW_SIZE) {
-          showToast(`Hai già selezionato ${DRAW_SIZE} numeri per questa estrazione.`, 'info');
+        if (selectedDrawNumbers.size >= 20) {
+          showToast('Hai già selezionato 20 numeri per questa estrazione.', 'info');
           return;
         }
         selectedDrawNumbers.add(num);
@@ -867,7 +944,7 @@
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      selectedDrawNumbers = new Set(pool.slice(0, DRAW_SIZE));
+      selectedDrawNumbers = new Set(pool.slice(0, 20));
       renderDrawPickerGrid();
     }
 
@@ -886,18 +963,18 @@
         }
       });
 
-      if (uniqueValid.size !== DRAW_SIZE) {
-        showToast(`Trovati ${uniqueValid.size} numeri validi (tra 1 e ${appState.maxNumber}). Ne servono esattamente ${DRAW_SIZE}.`, 'error');
+      if (uniqueValid.size !== 20) {
+        showToast(`Trovati ${uniqueValid.size} numeri validi (tra 1 e ${appState.maxNumber}). Ne servono esattamente 20.`, 'error');
         return;
       }
       selectedDrawNumbers = uniqueValid;
       renderDrawPickerGrid();
-      showToast(`${DRAW_SIZE} numeri caricati nella griglia!`, 'success');
+      showToast('20 numeri caricati nella griglia!', 'success');
     }
 
     function saveNewDraw() {
-      if (selectedDrawNumbers.size !== DRAW_SIZE) {
-        showToast(`Seleziona esattamente ${DRAW_SIZE} numeri (attualmente ${selectedDrawNumbers.size}).`, 'error');
+      if (selectedDrawNumbers.size !== 20) {
+        showToast(`Seleziona esattamente 20 numeri (attualmente ${selectedDrawNumbers.size}).`, 'error');
         return;
       }
 
@@ -966,12 +1043,12 @@
           id: Date.now() + i,
           date: dateStr,
           note: `Estrazione Esempio #${5 - i}`,
-          numbers: pool.slice(0, DRAW_SIZE).sort((a, b) => a - b)
+          numbers: pool.slice(0, 20).sort((a, b) => a - b)
         });
       }
       saveState();
       renderAll();
-      showToast('5 estrazioni di esempio (da 15 numeri) caricate con successo!', 'success');
+      showToast('5 estrazioni di esempio caricate con successo!', 'success');
     }
 
     function renderDrawsHistory() {
@@ -984,7 +1061,7 @@
           <div class="text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
             <div class="text-3xl mb-2">📭</div>
             <p class="text-sm font-bold text-slate-700">Nessuna estrazione registrata</p>
-            <p class="text-xs text-slate-500 mt-1">Usa il pannello a fianco per inserire le ultime estrazioni da 15 numeri.</p>
+            <p class="text-xs text-slate-500 mt-1">Usa il pannello a fianco per inserire le ultime estrazioni.</p>
           </div>
         `;
         return;
@@ -997,7 +1074,7 @@
       });
 
       list.innerHTML = '';
-      sorted.forEach(draw => {
+      sorted.forEach((draw, idx) => {
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-purple-300 transition';
         const ballsHtml = draw.numbers
@@ -1023,9 +1100,10 @@
     }
 
     /**
-     * GESTIONE "LE MIE GIOCATE" (REGISTRO & RISULTATI SU 15 ESTRATTI)
+     * GESTIONE "LE MIE GIOCATE" (REGISTRO & RISULTATI)
      */
     function renderPlaysTab() {
+      syncPlayIntervalSelectWithAnalysis(false);
       renderPlayGrids();
       populateDrawSelectInPlay();
       updatePlayLivePreview();
@@ -1056,7 +1134,7 @@
       }
       document.getElementById('play-played-counter').textContent = `${selectedPlayPlayed.size} sel.`;
 
-      // Griglia 15 Numeri Estratti
+      // Griglia 20 Numeri Estratti
       const drawnGrid = document.getElementById('play-drawn-grid');
       drawnGrid.innerHTML = '';
       for (let i = 1; i <= appState.maxNumber; i++) {
@@ -1068,8 +1146,8 @@
           if (selectedPlayDrawn.has(i)) {
             selectedPlayDrawn.delete(i);
           } else {
-            if (selectedPlayDrawn.size >= DRAW_SIZE) {
-              showToast(`Puoi selezionare massimo ${DRAW_SIZE} numeri estratti.`, 'info');
+            if (selectedPlayDrawn.size >= 20) {
+              showToast('Puoi selezionare massimo 20 numeri estratti.', 'info');
               return;
             }
             selectedPlayDrawn.add(i);
@@ -1087,7 +1165,7 @@
         btn.textContent = String(i).padStart(2, '0');
         drawnGrid.appendChild(btn);
       }
-      document.getElementById('play-drawn-counter').textContent = `${selectedPlayDrawn.size} / ${DRAW_SIZE}`;
+      document.getElementById('play-drawn-counter').textContent = `${selectedPlayDrawn.size} / 20`;
     }
 
     function fillPlayWithCurrentPrediction() {
@@ -1097,6 +1175,8 @@
         return;
       }
       selectedPlayPlayed = new Set(stats.top15);
+      playIntervalManuallyChanged = false;
+      syncPlayIntervalSelectWithAnalysis(true);
       renderPlayGrids();
       updatePlayLivePreview();
       showToast('Caricati i 15 numeri della previsione attuale!', 'success');
@@ -1133,76 +1213,92 @@
       if (!drawId) return;
       const found = appState.draws.find(d => String(d.id) === String(drawId));
       if (found) {
-        selectedPlayDrawn = new Set(found.numbers.slice(0, DRAW_SIZE));
+        selectedPlayDrawn = new Set(found.numbers);
         renderPlayGrids();
         updatePlayLivePreview();
-        showToast(`Caricati i ${DRAW_SIZE} numeri di "${found.note}"`, 'info');
+        showToast(`Caricati i 20 numeri di "${found.note}"`, 'info');
       }
     }
 
     function updatePlayLivePreview() {
       const statusEl = document.getElementById('play-live-status');
       const scoreEl = document.getElementById('play-live-score');
+      const pctEl = document.getElementById('play-live-percent');
 
-      if (selectedPlayPlayed.size < MIN_PLAY_SIZE || selectedPlayDrawn.size !== DRAW_SIZE) {
-        statusEl.textContent = `Giocati: ${selectedPlayPlayed.size}/${MIN_PLAY_SIZE}+ • Estratti: ${selectedPlayDrawn.size}/${DRAW_SIZE}`;
+      if (selectedPlayPlayed.size < 15 || selectedPlayDrawn.size !== 20) {
+        statusEl.textContent = `Giocati: ${selectedPlayPlayed.size}/15+ • Estratti: ${selectedPlayDrawn.size}/20`;
         statusEl.className = 'text-xs font-medium text-slate-300';
         scoreEl.textContent = '--';
         scoreEl.className = 'text-xl font-extrabold text-slate-500';
+        pctEl.textContent = '';
         return;
       }
 
       const hits = [...selectedPlayPlayed].filter(n => selectedPlayDrawn.has(n));
       const count = hits.length;
-      const isWin = count >= WIN_THRESHOLD;
+      const pct = ((count / selectedPlayPlayed.size) * 100).toFixed(1);
+      const isWin = count >= 11;
 
-      scoreEl.textContent = `${count} / ${DRAW_SIZE}`;
+      scoreEl.textContent = `${count} Punti`;
+      pctEl.textContent = `${pct}% indovinati`;
       if (isWin) {
-        statusEl.textContent = `🎉 GIOCATA VINCENTE! Hai indovinato ${count} numeri su ${DRAW_SIZE}!`;
+        statusEl.textContent = `🎉 GIOCATA VINCENTE! Hai indovinato ${count} numeri (${pct}%)!`;
         statusEl.className = 'text-xs sm:text-sm font-extrabold text-emerald-400';
         scoreEl.className = 'text-2xl font-extrabold text-emerald-400';
+        pctEl.className = 'text-[11px] font-bold text-emerald-300';
       } else {
-        statusEl.textContent = `Non vincente (servono almeno ${WIN_THRESHOLD} numeri indovinati)`;
+        statusEl.textContent = `Non vincente (servono almeno 11 numeri indovinati)`;
         statusEl.className = 'text-xs sm:text-sm font-semibold text-amber-300';
         scoreEl.className = 'text-2xl font-extrabold text-amber-300';
+        pctEl.className = 'text-[11px] font-bold text-amber-200';
       }
     }
 
     function saveNewPlay() {
-      if (selectedPlayPlayed.size < MIN_PLAY_SIZE) {
-        showToast(`Devi selezionare almeno ${MIN_PLAY_SIZE} numeri giocati (attualmente ${selectedPlayPlayed.size}).`, 'error');
+      if (selectedPlayPlayed.size < 15) {
+        showToast(`Devi selezionare almeno 15 numeri giocati (attualmente ${selectedPlayPlayed.size}).`, 'error');
         return;
       }
-      if (selectedPlayDrawn.size !== DRAW_SIZE) {
-        showToast(`Devi inserire esattamente i ${DRAW_SIZE} numeri estratti (attualmente ${selectedPlayDrawn.size}).`, 'error');
+      if (selectedPlayDrawn.size !== 20) {
+        showToast(`Devi inserire esattamente i 20 numeri estratti (attualmente ${selectedPlayDrawn.size}).`, 'error');
         return;
       }
 
       const dateVal = document.getElementById('play-date-input').value || new Date().toISOString().split('T')[0];
       const noteVal = document.getElementById('play-note-input').value.trim() || `Giocata #${appState.plays.length + 1}`;
+      const intervalSelectEl = document.getElementById('play-interval-select');
+      const intervalType = intervalSelectEl ? intervalSelectEl.value : String(appState.analysisFilter);
+      const intervalLabel = getIntervalLabel(intervalType, appState.draws.length);
+
       const playedArr = Array.from(selectedPlayPlayed).sort((a, b) => a - b);
       const drawnArr = Array.from(selectedPlayDrawn).sort((a, b) => a - b);
       const hitsArr = playedArr.filter(n => selectedPlayDrawn.has(n));
+      const hitPercentage = Number(((hitsArr.length / playedArr.length) * 100).toFixed(1));
 
       appState.plays.unshift({
         id: Date.now(),
         date: dateVal,
         note: noteVal,
+        intervalType,
+        intervalLabel,
         played: playedArr,
         drawn: drawnArr,
-        hits: hitsArr
+        hits: hitsArr,
+        hitPercentage
       });
 
       saveState();
       clearPlayPlayedSelection();
       clearPlayDrawnSelection();
       document.getElementById('play-note-input').value = '';
+      playIntervalManuallyChanged = false;
+      syncPlayIntervalSelectWithAnalysis(true);
       renderAll();
 
-      if (hitsArr.length >= WIN_THRESHOLD) {
-        showToast(`Complimenti! Giocata salvata con ${hitsArr.length} numeri indovinati!`, 'success');
+      if (hitsArr.length >= 11) {
+        showToast(`Complimenti! Giocata salvata con ${hitsArr.length} numeri indovinati (${hitPercentage}%)!`, 'success');
       } else {
-        showToast(`Giocata salvata (${hitsArr.length} punti).`, 'info');
+        showToast(`Giocata salvata (${hitsArr.length} punti • ${hitPercentage}%).`, 'info');
       }
     }
 
@@ -1232,9 +1328,56 @@
       );
     }
 
+    function renderIntervalAverages() {
+      const container = document.getElementById('interval-averages-grid');
+      if (!container) return;
+
+      const intervals = [
+        { key: 'all', title: 'Tutte le Estrazioni', badge: 'Storico Completo' },
+        { key: '5', title: 'Ultime 5', badge: 'Breve Termine' },
+        { key: '10', title: 'Ultime 10', badge: 'Medio-Breve' },
+        { key: '15', title: 'Ultime 15', badge: 'Medio Termine' },
+        { key: '20', title: 'Ultime 20', badge: 'Lungo Termine' }
+      ];
+
+      container.innerHTML = '';
+
+      intervals.forEach(item => {
+        const matchingPlays = appState.plays.filter(p => String(p.intervalType || 'all') === item.key);
+        const count = matchingPlays.length;
+        const avgHits = count > 0
+          ? (matchingPlays.reduce((sum, p) => sum + p.hits.length, 0) / count).toFixed(2)
+          : '0.00';
+        const avgPct = count > 0
+          ? (matchingPlays.reduce((sum, p) => {
+              const pct = typeof p.hitPercentage === 'number'
+                ? p.hitPercentage
+                : (p.played.length > 0 ? (p.hits.length / p.played.length) * 100 : 0);
+              return sum + pct;
+            }, 0) / count).toFixed(1)
+          : '0.0';
+
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-2xl border transition ${
+          count > 0 ? 'bg-purple-50/50 border-purple-200' : 'bg-slate-50 border-slate-200/80'
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="text-xs font-extrabold text-slate-900">${item.title}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-purple-700 border border-purple-200">${count} ${count === 1 ? 'schedina' : 'schedine'}</span>
+          </div>
+          <div class="text-xl font-extrabold text-purple-800">${count > 0 ? `${avgHits} pt` : '-'}</div>
+          <div class="text-xs font-semibold text-emerald-700 mt-0.5">
+            ${count > 0 ? `Media centro: ${avgPct}%` : 'Nessuna giocata'}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
     function renderPlaysStatsAndHistory() {
       const total = appState.plays.length;
-      const wins = appState.plays.filter(p => p.hits.length >= WIN_THRESHOLD).length;
+      const wins = appState.plays.filter(p => p.hits.length >= 11).length;
       const best = total > 0 ? Math.max(...appState.plays.map(p => p.hits.length)) : 0;
       const avg = total > 0 ? (appState.plays.reduce((acc, p) => acc + p.hits.length, 0) / total).toFixed(1) : '0.0';
 
@@ -1242,6 +1385,8 @@
       document.getElementById('stat-plays-wins').textContent = wins;
       document.getElementById('stat-plays-best').textContent = total > 0 ? `${best} pt` : '-';
       document.getElementById('stat-plays-avg').textContent = avg;
+
+      renderIntervalAverages();
 
       const list = document.getElementById('plays-history-list');
       const clearBtn = document.getElementById('btn-clear-plays');
@@ -1263,7 +1408,11 @@
 
       appState.plays.forEach(play => {
         const hitSet = new Set(play.hits);
-        const isWin = play.hits.length >= WIN_THRESHOLD;
+        const isWin = play.hits.length >= 11;
+        const pct = typeof play.hitPercentage === 'number'
+          ? play.hitPercentage.toFixed(1)
+          : (play.played.length > 0 ? ((play.hits.length / play.played.length) * 100).toFixed(1) : '0.0');
+        const intervalDisplay = play.intervalLabel || getIntervalLabel(play.intervalType || 'all', appState.draws.length);
 
         const playedBallsHtml = play.played.map(n => {
           const matched = hitSet.has(n);
@@ -1278,10 +1427,13 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-sm font-extrabold text-slate-900">${play.note}</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${isWin ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
-                  ${isWin ? `🏆 VINTO: ${play.hits.length} Punti` : `${play.hits.length} Indovinati`}
+                  ${isWin ? `🏆 VINTO: ${play.hits.length} Punti (${pct}%)` : `${play.hits.length} Indovinati (${pct}%)`}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-900 border border-purple-200">
+                  📊 ${intervalDisplay}
                 </span>
               </div>
-              <div class="text-xs text-slate-500 mt-0.5">📅 ${formatDateIT(play.date)} • Giocati ${play.played.length} numeri</div>
+              <div class="text-xs text-slate-500 mt-0.5">📅 ${formatDateIT(play.date)} • Giocati ${play.played.length} numeri • Indovinati ${play.hits.length}/${play.played.length} (${pct}%)</div>
             </div>
             <button onclick="deletePlay(${play.id})" class="text-slate-400 hover:text-rose-600 p-1 transition" title="Elimina giocata">🗑️</button>
           </div>
@@ -1292,7 +1444,7 @@
           </div>
 
           <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/80">
-            <strong>${DRAW_SIZE} Estratti:</strong> <span class="font-mono">${play.drawn.map(n => String(n).padStart(2, '0')).join(', ')}</span>
+            <strong>20 Estratti:</strong> <span class="font-mono">${play.drawn.map(n => String(n).padStart(2, '0')).join(', ')}</span>
           </div>
         `;
         list.appendChild(card);
@@ -1309,7 +1461,7 @@
       const a = document.createElement('a');
       const dateTag = new Date().toISOString().split('T')[0];
       a.href = url;
-      a.download = `lotto-facile-15-backup-${dateTag}.json`;
+      a.download = `lotto-facile-backup-${dateTag}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1330,11 +1482,20 @@
           appState = {
             maxNumber: imported.maxNumber || 25,
             analysisFilter: imported.analysisFilter || 'all',
-            draws: imported.draws.map(d => ({
-              ...d,
-              numbers: Array.isArray(d.numbers) ? d.numbers.slice(0, DRAW_SIZE) : []
-            })),
-            plays: imported.plays
+            draws: imported.draws,
+            plays: imported.plays.map(p => {
+              const played = Array.isArray(p.played) ? p.played : [];
+              const hits = Array.isArray(p.hits) ? p.hits : [];
+              const pct = played.length > 0 ? Number(((hits.length / played.length) * 100).toFixed(1)) : 0;
+              const intervalType = p.intervalType || 'all';
+              const intervalLabel = p.intervalLabel || getIntervalLabel(intervalType, imported.draws.length);
+              return {
+                ...p,
+                intervalType,
+                intervalLabel,
+                hitPercentage: typeof p.hitPercentage === 'number' ? p.hitPercentage : pct
+              };
+            })
           };
           saveState();
           renderAll();
